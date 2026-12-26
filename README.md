@@ -135,6 +135,80 @@ SkyDost is a plain source ZIP from this repo's Releases — there is no compiled
 **Why antivirus tools may look closely.** A desktop agent legitimately uses features scanners watch: global hooks (only to detect *your* Esc×2 stop and takeover clicks — keystrokes are not recorded), synthetic keyboard/mouse input to type and click for you, screen/UI-Automation reading and occasional screenshots (masked/refused on private surfaces), clipboard access for paste-typing, local browser control via `127.0.0.1`, and reading SkyDost's own saved keys from Credential Manager. All of it is in the open source you just downloaded — read `src/skydost/` first if you like. That transparency is the point of shipping source instead of a binary.
 
 
+## Windows warning on first run (SmartScreen / Smart App Control)
+
+SkyDost is a free, open-source **alpha** and its downloads are **not
+code-signed yet**. Because of that, Windows may show one of these when you
+download or first run it:
+
+- **SmartScreen:** "Windows protected your PC"
+- **Smart App Control:** "Smart App Control blocked a file that may be unsafe"
+
+This warning appears for unsigned software from new publishers. It does not
+mean SkyDost contains malware — the full source code is in this repository
+and you can read every line before running anything — but Windows cannot
+verify who published the file until it is signed, so it warns you. We would
+rather explain that honestly than ask you to ignore warnings blindly.
+
+### Before you run it: verify the download
+
+Every release includes a `SHA256SUMS.txt` (or a `.sha256` file next to the
+zip). In PowerShell, in the folder where you downloaded the file:
+
+```powershell
+Get-FileHash .\SkyDost-0.44.0-alpha-windows-x64.zip -Algorithm SHA256
+```
+
+Compare the hash with the one published on the release page. If they do not
+match exactly, delete the file and download it again from the official
+release page only.
+
+### If SmartScreen warns
+
+1. Click **More info**.
+2. Check the app name says **SkyDost**.
+3. Click **Run anyway** only if you downloaded it from the official
+   SkyDost release page and the checksum matched.
+
+### If Smart App Control blocks the file
+
+Smart App Control has no "Run anyway" button for unsigned files. Your
+options, in order of preference:
+
+1. **Unblock the downloaded zip before extracting:** right-click the zip →
+   **Properties** → tick **Unblock** (if shown) → **Apply** → then extract
+   and run.
+2. If it still blocks, you can turn Smart App Control off in
+   **Windows Security → App & browser control → Smart App Control
+   settings**. Please understand the trade-off first: once turned off, it
+   cannot be turned back on without resetting Windows. Only do this on your
+   own PC, and only if you have verified the checksum above.
+3. Or wait for a signed release (roadmap below) — that is the real fix, and
+   we are working on it.
+
+Never run a copy of SkyDost sent to you by a stranger, and never run
+commands pasted from issue comments or chat messages claiming to "fix" the
+warning. The only official downloads are on this repository's Releases page.
+
+### Signing roadmap
+
+We are preparing free code signing for SkyDost through the SignPath
+Foundation open-source program, which requires a compiled release built
+verifiably in GitHub Actions. Until that is approved and a signed build is
+published, releases remain unsigned and the warnings above may appear.
+Signing also does not remove every prompt on day one — certificate
+reputation builds over time — but it is the correct long-term fix.
+
+## Code signing policy
+
+- Only release artifacts built from this public repository by the GitHub
+  Actions workflow in `.github/workflows/` are submitted for signing.
+  Locally built binaries are never signed or distributed as official
+  releases.
+- Signing requests are approved manually by a named maintainer.
+- Planned attribution once approved: "Free code signing provided by
+  SignPath.io, certificate by SignPath Foundation".
+
 ---
 
 ## Try saying
@@ -285,6 +359,21 @@ Right-click the avatar → **Export log**, review the redacted log locally, then
 - No big-model picker yet; brain models are fixed per provider (table above).
 - Unsigned source ZIP: SmartScreen may warn; Python 3.11–3.14 must be installed first. No auto-update yet.
 - Windows only. No shutdown/restart command (by design — the planner refuses it).
+
+---
+
+## Uninstall
+
+SkyDost does not install system-wide and needs no administrator rights.
+
+- **Zip / folder install:** close SkyDost, then delete the SkyDost folder
+  (including its `.venv`). That is the whole uninstall.
+- **Exe build:** close SkyDost, then delete the extracted `SkyDost` folder.
+- **Your keys and settings:** delete the local `.env` file / settings in
+  the SkyDost folder, and remove any SkyDost entry from Windows
+  **Credential Manager** if you saved keys there.
+- Nothing is left running in the background after you close it, and no
+  registry entries or services are created.
 
 ---
 
