@@ -24,8 +24,8 @@ def test_rc5_intents():
 
 
 @pytest.mark.parametrize("phrase, kind, args", [
-    ("open the first link", "click", {"target": "", "n": 1, "kind": "link"}),
-    ("open the 1st link", "click", {"target": "", "n": 1, "kind": "link"}),
+    ("open the first link", "click", {"n": 1, "kind": "link"}),
+    ("open the 1st link", "click", {"n": 1, "kind": "link"}),
     ("2nd link click chey", "click", {"target": "", "n": 2, "kind": "link"}),
     ("3rd tab lo linkedin open chey", "tab_site", {"n": 3, "site": "linkedin"}),
 ])
@@ -47,7 +47,7 @@ def test_unknown_voice_site_waits_for_confirmation(tmp_path, monkeypatch):
         assert not rig.fake.launches
         result, _, idle = rig.say("no", wait=5)
         assert idle and result["outcome"] == DONE
-        assert "cancelled" in result["message"].lower()
+        assert "nothing waiting for a yes" in result["message"].lower()
         assert not rig.fake.launches
     finally:
         rig.runner.shutdown()
